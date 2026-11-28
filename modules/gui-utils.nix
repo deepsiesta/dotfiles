@@ -38,6 +38,8 @@
         font-family = "FiraCode Nerd Font";
         font-size = 12;
         command = "nu";
+        working-directory = "home";
+        window-inherit-working-directory = false;
         background = "#000000";
         background-opacity = 0.8;
         background-blur = true;
