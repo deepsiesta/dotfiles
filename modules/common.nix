@@ -130,6 +130,9 @@
           set -x CLICOLOR 1 # Make tree output colored
           # fish_add_path ~/.config/emacs/bin
           ${pkgs.any-nix-shell}/bin/any-nix-shell fish | source
+          if test -r "$GHOSTTY_RESOURCES_DIR/shell-integration/fish/vendor_conf.d/ghostty-shell-integration.fish"
+            source "$GHOSTTY_RESOURCES_DIR/shell-integration/fish/vendor_conf.d/ghostty-shell-integration.fish"
+          end
         '';
       };
     };

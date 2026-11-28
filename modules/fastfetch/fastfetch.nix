@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.fastfetch = _: let
+  flake.modules.hjem.fastfetch = {lib, ...}: let
     terminalFontCmd =
       # bash
       ''
@@ -42,9 +42,9 @@
         ' ~/.config/noctalia/config.toml ~/.local/state/noctalia/settings.toml 2>/dev/null
       '';
   in {
-    programs.fastfetch = {
-      enable = true;
-      settings = {
+    xdg.config.files."fastfetch/config.jsonc" = {
+      generator = lib.generators.toJSON {};
+      value = {
         logo = {
           type = "data";
           source = builtins.readFile ./logo.txt;

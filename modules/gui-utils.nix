@@ -13,6 +13,7 @@
       ffmpegthumbnailer
       kdePackages.okular
       obsidian
+      ghostty
     ];
   };
 
@@ -27,32 +28,26 @@
       TerminalEmulator=ghostty
       TerminalEmulatorDismissed=true
     '';
-  };
 
-  flake.modules.homeManager.gui-utils = _: {
-    programs.ghostty = {
-      enable = true;
-      enableFishIntegration = true;
-      settings = {
-        theme = "TokyoNight Night";
-        font-family = "FiraCode Nerd Font";
-        font-size = 12;
-        command = "nu";
-        working-directory = "home";
-        window-inherit-working-directory = false;
-        background = "#000000";
-        background-opacity = 0.8;
-        background-blur = true;
-        window-padding-x = 20;
-        window-padding-y = 20;
-        bell-features = "no-audio,no-system,no-attention";
-        quick-terminal-autohide = true;
-        quick-terminal-screen = "mouse";
-        keybind = [
-          "ctrl+shift+p>p=set_font_size:18"
-          "ctrl+shift+p>o=reset_font_size"
-        ];
-      };
-    };
+    xdg.config.files."ghostty/config".text = ''
+      background = #000000
+      background-blur = true
+      background-opacity = 0.8
+      bell-features = no-audio,no-system,no-attention
+      command = nu
+      font-family = FiraCode Nerd Font
+      font-size = 12
+      keybind = ctrl+shift+p>p=set_font_size:18
+      keybind = ctrl+shift+p>o=reset_font_size
+      quick-terminal-autohide = true
+      quick-terminal-screen = mouse
+      theme = TokyoNight Night
+      window-inherit-working-directory = false
+      window-padding-x = 20
+      window-padding-y = 20
+      working-directory = home
+    '';
+
+    xdg.config.files."systemd/user/app-com.mitchellh.ghostty.service".source = "${pkgs.ghostty}/share/systemd/user/app-com.mitchellh.ghostty.service";
   };
 }
