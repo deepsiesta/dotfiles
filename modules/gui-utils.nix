@@ -16,20 +16,20 @@
     ];
   };
 
-  flake.modules.homeManager.gui-utils = {pkgs, ...}: {
-    home.file = {
-      ".local/share/thumbnailers/dds.thumbnailer".text = ''
-        [Thumbnailer Entry]
-        Exec=sh -c "${pkgs.imagemagick}/bin/convert -thumbnail x%s %i png:%o"
-        MimeType=image/x-dds;
-      '';
-    };
+  flake.modules.hjem.gui-utils = {pkgs, ...}: {
+    xdg.data.files."thumbnailers/dds.thumbnailer".text = ''
+      [Thumbnailer Entry]
+      Exec=sh -c "${pkgs.imagemagick}/bin/convert -thumbnail x%s %i png:%o"
+      MimeType=image/x-dds;
+    '';
 
-    xdg.configFile."xfce4/helpers.rc".text = ''
+    xdg.config.files."xfce4/helpers.rc".text = ''
       TerminalEmulator=ghostty
       TerminalEmulatorDismissed=true
     '';
+  };
 
+  flake.modules.homeManager.gui-utils = _: {
     programs.ghostty = {
       enable = true;
       enableFishIntegration = true;
