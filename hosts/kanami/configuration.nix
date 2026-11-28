@@ -13,7 +13,7 @@
       "gui-base"
       "thunar"
       "multimedia"
-      "development"
+      "oss-dev"
       "antigravity"
       "niri"
       "noctalia"
