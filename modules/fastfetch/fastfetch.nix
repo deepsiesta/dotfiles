@@ -3,9 +3,9 @@
     terminalFontCmd =
       # bash
       ''
-        font=$(awk '/^font_family/ {$1=""; sub(/^ /, ""); print}' ~/.config/kitty/kitty.conf \
+        font=$(awk -F' *= *' '/^font-family *=/ {print $2}' ~/.config/ghostty/config \
           | sed 's/\([a-z]\)\([A-Z]\)/\1 \2/g')
-        size=$(awk '/^font_size/ {print $2}' ~/.config/kitty/kitty.conf)
+        size=$(awk -F' *= *' '/^font-size *=/ {print $2}' ~/.config/ghostty/config)
         echo "$font (''${size}pt)"
       '';
     systemAgeCmd =

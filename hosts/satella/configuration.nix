@@ -83,7 +83,6 @@
     services.flatpak.enable = true;
 
     home-manager.users.siesta = {
-      host.terminal.quickAccessLines = 20;
     };
 
     system.stateVersion = "26.05"; # Do not change this

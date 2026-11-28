@@ -255,7 +255,7 @@ layer-rule {
 }
 
 layer-rule {
-    match namespace="^kitty-quick-access$"
+    match namespace="^ghostty-quick-terminal$"
     background-effect {
         xray false
     }
@@ -299,7 +299,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Space hotkey-overlay-title="Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
-    Mod+T hotkey-overlay-title="Kitty" { spawn "kitty"; }
+    Mod+T hotkey-overlay-title="Ghostty" { spawn "ghostty"; }
     Mod+W hotkey-overlay-title="Firefox" { spawn "firefox"; }
     Mod+E hotkey-overlay-title="Thunar" { spawn "thunar"; }
     Mod+D hotkey-overlay-title="Discord" { spawn "discord"; }
@@ -334,7 +334,7 @@ binds {
     // or do a four-finger swipe up on a touchpad.
     Mod+Tab hotkey-overlay-title="Open Overview" repeat=false { toggle-overview; }
 
-    Mod+Grave hotkey-overlay-title="Dropdown Terminal" repeat=false {spawn-sh "kitten quick-access-terminal";}
+    Mod+Grave hotkey-overlay-title="Dropdown Terminal" repeat=false { spawn "ghostty" "+toggle-quick-terminal"; }
 
     Mod+Q repeat=false hotkey-overlay-title=null { close-window; }
     Mod+Shift+Q { spawn-sh "niri msg action close-window --id $(niri msg -j pick-window | jq '.id')";}
