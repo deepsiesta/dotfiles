@@ -9,6 +9,7 @@
             {
               imports = [
                 inputs.home-manager.nixosModules.home-manager
+                inputs.hjem.nixosModules.default
               ];
 
               home-manager = {
@@ -28,6 +29,17 @@
                     ++ map (module: inputs.self.modules.homeManager.${module} or {}) modules;
                 };
               };
+
+              hjem = {
+                specialArgs = {inherit inputs;};
+                users.${username} = {
+                  enable = true;
+                  imports = map (module: inputs.self.modules.hjem.${module} or {}) modules;
+                };
+              };
+
+              # Temporary during side-by-side migration: let HM unlink removed files before Hjem links replacements
+              systemd.services."hjem-activate@".after = ["home-manager-${username}.service"];
             }
           ];
       };
