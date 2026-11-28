@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.starship = {lib, ...}: {
+  flake.modules.nixos.starship = {lib, ...}: {
     programs.starship = {
       enable = true;
       settings = {
