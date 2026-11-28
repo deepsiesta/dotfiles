@@ -74,6 +74,27 @@
         };
         shellIntegration.enableFishIntegration = true;
       };
+
+      programs.ghostty = {
+        enable = true;
+        enableFishIntegration = true;
+        settings = {
+          theme = "TokyoNight Night";
+          font-family = "FiraCode Nerd Font";
+          font-size = 12;
+          command = "nu";
+          background = "#000000";
+          background-opacity = 0.8;
+          background-blur = true;
+          window-padding-x = 20;
+          window-padding-y = 20;
+          bell-features = "no-audio,no-system,no-attention";
+          keybind = [
+            "ctrl+shift+p>p=set_font_size:18"
+            "ctrl+shift+p>o=reset_font_size"
+          ];
+        };
+      };
     };
   };
 }
