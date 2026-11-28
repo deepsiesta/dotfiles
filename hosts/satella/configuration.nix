@@ -82,9 +82,6 @@
     # Flatpak
     services.flatpak.enable = true;
 
-    home-manager.users.siesta = {
-    };
-
     system.stateVersion = "26.05"; # Do not change this
   };
 }

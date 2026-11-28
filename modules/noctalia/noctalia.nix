@@ -16,17 +16,7 @@
       recommendedServices.enable = true;
     };
   };
-  flake.modules.homeManager.noctalia = {
-    config,
-    inputs,
-    ...
-  }: {
-    imports = [inputs.noctalia.homeModules.default];
-
-    # programs.noctalia = {
-    #   enable = true;
-    # };
-
+  flake.modules.homeManager.noctalia = {config, ...}: {
     xdg.configFile."noctalia/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/modules/noctalia/config.toml";
   };
 }

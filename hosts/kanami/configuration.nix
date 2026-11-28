@@ -69,9 +69,6 @@
     host.nvidia.legacy = true;
     nixpkgs.config.nvidia.acceptLicense = true;
 
-    home-manager.users.siesta = {
-    };
-
     system.stateVersion = "24.05"; # Do not change this
   };
 }

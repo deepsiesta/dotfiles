@@ -7,6 +7,7 @@
 
     environment.systemPackages = with pkgs; [
       wl-clipboard
+      candy-icons
     ];
 
     services.displayManager.noctalia-greeter = {
@@ -68,10 +69,6 @@
         size = 12;
       };
     };
-
-    home.packages = with pkgs; [
-      candy-icons
-    ];
 
     qt = {
       enable = true;

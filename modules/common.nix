@@ -133,9 +133,5 @@
         '';
       };
     };
-
-    # home.sessionVariables = {
-    # EDITOR = "nvim"; # nixvim handles this
-    # };
   };
 }
