@@ -17,7 +17,7 @@ NixOS flake-based dotfiles managed with [flake-parts](https://github.com/hercule
 ├── flake.nix              # Flake entrypoint with host definitions
 ├── hosts                  # Per-host configuration
 │   └── ...
-├── modules                # Shared NixOS & home-manager modules
+├── modules                # Shared NixOS & hjem modules
 │   ├── common.nix         # Base system + user config
 │   └── ...
 ├── lib                    # Helper functions
