@@ -47,10 +47,6 @@
     # Prevent NetworkManager from pulling X/Wayland as a dependency
     networking.networkmanager.plugins = lib.mkForce [];
 
-    # Use fish as default shell
-    programs.fish.enable = true;
-    users.defaultUserShell = pkgs.fish;
-
     # Enable the OpenSSH daemon.
     services.openssh = {
       enable = true;
