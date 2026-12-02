@@ -57,6 +57,7 @@
 
     # Corsair keyboard etc. support
     hardware.ckb-next.enable = true;
+    programs.bazecor.enable = true;
 
     # Xbox Controller
     hardware.xone.enable = true;
