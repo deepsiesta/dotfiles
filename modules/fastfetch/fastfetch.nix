@@ -1,6 +1,7 @@
 {
-  flake.modules.homeManager.fastfetch = _: let
+  flake.modules.hjem.fastfetch = {pkgs, ...}: let
     terminalFontCmd =
+      pkgs.writeShellScript "fastfetch-terminal-font"
       # bash
       ''
         font=$(awk -F' *= *' '/^font-family *=/ {print $2}' ~/.config/ghostty/config \
@@ -9,6 +10,7 @@
         echo "$font (''${size}pt)"
       '';
     systemAgeCmd =
+      pkgs.writeShellScript "fastfetch-system-age"
       # bash
       ''
         f() {
@@ -25,6 +27,7 @@
         echo "''${out:-Today}"
       '';
     noctaliaThemeCmd =
+      pkgs.writeShellScript "fastfetch-noctalia-theme"
       # bash
       ''
         awk -F'"' '
@@ -42,103 +45,104 @@
         ' ~/.config/noctalia/config.toml ~/.local/state/noctalia/settings.toml 2>/dev/null
       '';
   in {
-    programs.fastfetch = {
-      enable = true;
-      settings = {
-        logo = {
-          type = "data";
-          source = builtins.readFile ./logo.txt;
-          color = {"1" = "default";};
-          padding = {
-            top = 1;
-            right = 4;
-          };
-        };
-        display.separator = " ";
-        modules = [
-          "break"
-          {
-            type = "title";
-            keyWidth = 10;
-          }
-          "break"
-          {
-            type = "os";
-            format = "{3}";
-            key = " ";
-            keyColor = "36";
-          }
-          {
-            type = "kernel";
-            key = " ";
-            keyColor = "36";
-          }
-          {
-            type = "cpu";
-            format = "{1}";
-            key = " ";
-            keyColor = "36";
-          }
-          {
-            type = "gpu";
-            format = "{1} {2}";
-            key = "󰢮 ";
-            keyColor = "36";
-          }
-          {
-            type = "packages";
-            key = " ";
-            keyColor = "36";
-          }
-          "break"
-          {
-            type = "wm";
-            key = " ";
-            keyColor = "36";
-          }
-          {
-            type = "command";
-            key = " ";
-            keyColor = "36";
-            text = noctaliaThemeCmd;
-          }
-          {
-            type = "terminal";
-            key = " ";
-            keyColor = "36";
-          }
-          {
-            type = "shell";
-            key = " ";
-            keyColor = "36";
-          }
-          {
-            type = "command";
-            key = " ";
-            keyColor = "36";
-            text = terminalFontCmd;
-          }
-          "break"
-          {
-            type = "command";
-            key = "󰚰 ";
-            text =
-              # bash
-              ''
-                echo "Generation $(readlink /nix/var/nix/profiles/system | cut -d'-' -f2)"
-              '';
-          }
-          {
-            type = "command";
-            key = "󰔠 ";
-            text = systemAgeCmd;
-          }
-          "break"
-          "colors"
-          "break"
-          "break"
-        ];
-      };
-    };
+    xdg.config.files."fastfetch/config.jsonc".text =
+      # jsonc
+      ''
+        {
+          "logo": {
+            "type": "file",
+            "source": "${./logo.txt}",
+            "color": {
+              "1": "default"
+            },
+            "padding": {
+              "top": 1,
+              "right": 4
+            }
+          },
+          "display": {
+            "separator": " "
+          },
+          "modules": [
+            "break",
+            {
+              "type": "title",
+              "keyWidth": 10
+            },
+            "break",
+            {
+              "type": "os",
+              "format": "{3}",
+              "key": " ",
+              "keyColor": "36"
+            },
+            {
+              "type": "kernel",
+              "key": " ",
+              "keyColor": "36"
+            },
+            {
+              "type": "cpu",
+              "format": "{1}",
+              "key": " ",
+              "keyColor": "36"
+            },
+            {
+              "type": "gpu",
+              "format": "{1} {2}",
+              "key": "󰢮 ",
+              "keyColor": "36"
+            },
+            {
+              "type": "packages",
+              "key": " ",
+              "keyColor": "36"
+            },
+            "break",
+            {
+              "type": "wm",
+              "key": " ",
+              "keyColor": "36"
+            },
+            {
+              "type": "command",
+              "key": " ",
+              "keyColor": "36",
+              "text": "${noctaliaThemeCmd}"
+            },
+            {
+              "type": "terminal",
+              "key": " ",
+              "keyColor": "36"
+            },
+            {
+              "type": "shell",
+              "key": " ",
+              "keyColor": "36"
+            },
+            {
+              "type": "command",
+              "key": " ",
+              "keyColor": "36",
+              "text": "${terminalFontCmd}"
+            },
+            "break",
+            {
+              "type": "command",
+              "key": "󰚰 ",
+              "text": "echo \"Generation $(readlink /nix/var/nix/profiles/system | cut -d'-' -f2)\""
+            },
+            {
+              "type": "command",
+              "key": "󰔠 ",
+              "text": "${systemAgeCmd}"
+            },
+            "break",
+            "colors",
+            "break",
+            "break"
+          ]
+        }
+      '';
   };
 }

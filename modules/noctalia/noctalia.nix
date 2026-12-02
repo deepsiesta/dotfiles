@@ -16,7 +16,7 @@
       recommendedServices.enable = true;
     };
   };
-  flake.modules.homeManager.noctalia = {config, ...}: {
-    xdg.configFile."noctalia/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/modules/noctalia/config.toml";
+  flake.modules.hjem.noctalia = {osConfig, ...}: {
+    xdg.config.files."noctalia/config.toml".source = "${osConfig.programs.nh.flake}/modules/noctalia/config.toml";
   };
 }

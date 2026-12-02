@@ -12,7 +12,7 @@
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
   };
 
-  flake.modules.homeManager.niri = {config, ...}: {
-    xdg.configFile."niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/modules/niri/config.kdl";
+  flake.modules.hjem.niri = {osConfig, ...}: {
+    xdg.config.files."niri/config.kdl".source = "${osConfig.programs.nh.flake}/modules/niri/config.kdl";
   };
 }

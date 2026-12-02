@@ -1,5 +1,6 @@
 {
   flake.modules.nixos.common = {
+    lib,
     pkgs,
     inputs,
     ...
@@ -58,7 +59,32 @@
       binfmt = true;
     };
 
-    programs.nix-index-database.comma.enable = true;
+    programs = {
+      nix-index-database.comma.enable = true;
+
+      git = {
+        enable = true;
+        lfs.enable = true;
+        config = {
+          user = {
+            name = "Siesta";
+            email = "20047950+deepsiesta@users.noreply.github.com";
+          };
+          gpg.format = "openpgp";
+        };
+      };
+
+      zoxide.enable = true;
+
+      direnv = {
+        enable = true;
+        nix-direnv.enable = true;
+      };
+
+      bash.interactiveShellInit = ''
+        source <(${lib.getExe pkgs.carapace} _carapace bash)
+      '';
+    };
 
     environment.systemPackages = with pkgs; [
       vim
@@ -73,10 +99,8 @@
       ripgrep
       tldr
       btop
+      carapace
     ];
-
-    # Home-Manager auto-backups for file conflicts
-    home-manager.backupFileExtension = "backup";
 
     # Define a user account. Don't forget to set a password with ‘passwd’.
     users.users.siesta = {
@@ -85,53 +109,6 @@
       extraGroups = ["networkmanager" "video" "wheel"];
       # packages = with pkgs; [
       # ];
-    };
-  };
-
-  flake.modules.homeManager.common = {
-    pkgs,
-    inputs,
-    ...
-  }: {
-    imports = [inputs.nix-index-database.homeModules.nix-index];
-    programs = {
-      git = {
-        enable = true;
-        lfs.enable = true;
-        signing.format = "openpgp";
-        settings = {
-          user.name = "Siesta";
-          user.email = "20047950+deepsiesta@users.noreply.github.com";
-        };
-      };
-      carapace = {
-        enable = true;
-        enableFishIntegration = true;
-        enableNushellIntegration = true;
-      };
-      zoxide = {
-        enable = true;
-        enableFishIntegration = true;
-        enableNushellIntegration = true;
-      };
-      direnv = {
-        enable = true;
-        nix-direnv.enable = true;
-      };
-      bash.enable = true;
-
-      nix-index.enable = true;
-      nix-index-database.comma.enable = true;
-
-      fish = {
-        enable = true;
-        interactiveShellInit = ''
-          set fish_greeting # Disable greeting
-          set -x CLICOLOR 1 # Make tree output colored
-          # fish_add_path ~/.config/emacs/bin
-          ${pkgs.any-nix-shell}/bin/any-nix-shell fish | source
-        '';
-      };
     };
   };
 }

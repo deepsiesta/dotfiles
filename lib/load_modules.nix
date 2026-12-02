@@ -8,24 +8,14 @@
           ++ [
             {
               imports = [
-                inputs.home-manager.nixosModules.home-manager
+                inputs.hjem.nixosModules.default
               ];
 
-              home-manager = {
-                extraSpecialArgs = {inherit inputs;};
+              hjem = {
+                specialArgs = {inherit inputs;};
                 users.${username} = {
-                  home.username = username;
-                  home.homeDirectory = "/home/${username}";
-                  programs.home-manager.enable = true;
-                  imports =
-                    [
-                      (
-                        {osConfig, ...}: {
-                          home.stateVersion = osConfig.system.stateVersion;
-                        }
-                      )
-                    ]
-                    ++ map (module: inputs.self.modules.homeManager.${module} or {}) modules;
+                  enable = true;
+                  imports = map (module: inputs.self.modules.hjem.${module} or {}) modules;
                 };
               };
             }
