@@ -1,5 +1,12 @@
 {
-  flake.modules.nixos.gui-utils = {pkgs, ...}: {
+  flake.modules.nixos.gui-utils = {
+    pkgs,
+    inputs,
+    ...
+  }: {
+    # TODO: Remove once nixpkgs contains NixOS/nixpkgs#596428
+    imports = [inputs.self.modules.nixos.discord-overlay];
+
     programs.firefox.enable = true;
 
     environment.systemPackages = with pkgs; [
