@@ -1,14 +1,5 @@
 {
   flake.modules.hjem.fastfetch = {pkgs, ...}: let
-    terminalFontCmd =
-      pkgs.writeShellScript "fastfetch-terminal-font"
-      # bash
-      ''
-        font=$(awk -F' *= *' '/^font-family *=/ {print $2}' ~/.config/ghostty/config \
-          | sed 's/\([a-z]\)\([A-Z]\)/\1 \2/g')
-        size=$(awk -F' *= *' '/^font-size *=/ {print $2}' ~/.config/ghostty/config)
-        echo "$font (''${size}pt)"
-      '';
     systemAgeCmd =
       pkgs.writeShellScript "fastfetch-system-age"
       # bash
@@ -121,10 +112,9 @@
               "keyColor": "36"
             },
             {
-              "type": "command",
+              "type": "terminalfont",
               "key": " ",
-              "keyColor": "36",
-              "text": "${terminalFontCmd}"
+              "keyColor": "36"
             },
             "break",
             {
