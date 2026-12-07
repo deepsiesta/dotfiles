@@ -1,13 +1,7 @@
 {
-  flake.modules.nixos.claude = {
-    inputs,
-    pkgs,
-    ...
-  }: let
-    inherit (pkgs.stdenv.hostPlatform) system;
-  in {
+  flake.modules.nixos.claude = {pkgs, ...}: {
     environment.systemPackages = [
-      inputs.llm-agents.packages.${system}.claude-code
+      pkgs.claude-code
     ];
   };
 }

@@ -1,13 +1,7 @@
 {
-  flake.modules.nixos.antigravity = {
-    inputs,
-    pkgs,
-    ...
-  }: let
-    inherit (pkgs.stdenv.hostPlatform) system;
-  in {
+  flake.modules.nixos.antigravity = {pkgs, ...}: {
     environment.systemPackages = [
-      inputs.llm-agents.packages.${system}.antigravity-cli
+      pkgs.antigravity-cli
     ];
   };
 }

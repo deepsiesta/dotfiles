@@ -1,14 +1,8 @@
 {
-  flake.modules.nixos.cursor = {
-    inputs,
-    pkgs,
-    ...
-  }: let
-    inherit (pkgs.stdenv.hostPlatform) system;
-  in {
+  flake.modules.nixos.cursor = {pkgs, ...}: {
     environment.systemPackages = [
       pkgs.code-cursor-fhs
-      inputs.llm-agents.packages.${system}.cursor-agent
+      pkgs.cursor-cli
     ];
   };
 }
