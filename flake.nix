@@ -28,8 +28,8 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
+    hjem = {
+      url = "github:feel-co/hjem";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -78,7 +78,7 @@
         inputs.flake-parts.flakeModules.modules
         inputs.treefmt-nix.flakeModule
         (treeModules ./modules)
-        # (treeModules ./overlays)
+        (treeModules ./overlays)
         (treeModules ./hosts)
         (treeModules ./lib)
       ];

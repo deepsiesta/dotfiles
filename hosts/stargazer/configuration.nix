@@ -57,6 +57,7 @@
 
     # Corsair keyboard etc. support
     hardware.ckb-next.enable = true;
+    programs.bazecor.enable = true;
 
     # Xbox Controller
     hardware.xone.enable = true;
@@ -67,8 +68,8 @@
     # Flatpak
     services.flatpak.enable = true;
 
-    home-manager.users.siesta = {
-      xdg.configFile."niri/display.kdl".text =
+    hjem.users.siesta.xdg.config.files = {
+      "niri/display.kdl".text =
         # KDL
         ''
           output "HDMI-A-1" {
@@ -81,7 +82,7 @@
           }
         '';
 
-      xdg.configFile."niri/extra.kdl".text =
+      "niri/extra.kdl".text =
         # KDL
         ''
           input {
