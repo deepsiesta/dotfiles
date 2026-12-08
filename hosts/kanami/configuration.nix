@@ -50,6 +50,9 @@
     # networking.proxy.default = "http://user:password@proxy:port/";
     # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
+    # Corsair keyboard etc. support
+    hardware.ckb-next.enable = true;
+
     # Required by wireless card
     hardware.usb-modeswitch.enable = true;
     boot.initrd.kernelModules = ["rtw89_8852au"];
@@ -68,6 +71,19 @@
     # Old GPUs cannot use the open kernel module
     host.nvidia.legacy = true;
     nixpkgs.config.nvidia.acceptLicense = true;
+
+    hjem.users.siesta.xdg.config.files = {
+      "niri/extra.kdl".text =
+        # KDL
+        ''
+          input {
+              keyboard {
+                  numlock
+              }
+          }
+          spawn-at-startup "ckb-next" "--background"
+        '';
+    };
 
     system.stateVersion = "24.05"; # Do not change this
   };
