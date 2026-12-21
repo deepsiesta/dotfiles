@@ -58,8 +58,7 @@
     hardware.logitech.wireless.enable = true;
     programs.solaar.enable = true;
 
-    # Corsair keyboard etc. support
-    hardware.ckb-next.enable = true;
+    # Keyboard
     programs.bazecor.enable = true;
 
     # Xbox Controller
@@ -72,7 +71,6 @@
     services.flatpak.enable = true;
 
     host.umbriel.extraAutostart = [
-      "ckb-next --background"
       "solaar --battery-icons symbolic --window hide"
       "steam -silent"
     ];
