@@ -9,7 +9,7 @@
       "multimedia"
       "oss-dev"
       "antigravity"
-      "niri"
+      "umbriel"
       "noctalia"
       "gaming"
       "obs"
@@ -67,31 +67,23 @@
     # Flatpak
     services.flatpak.enable = true;
 
-    hjem.users.siesta.xdg.config.files = {
-      "niri/display.kdl".text =
-        # KDL
-        ''
-          output "HDMI-A-1" {
-              mode "2840x1260@60"
-              scale 2
-              position x=-1920 y=0
-          }
-          output "DP-1" {
-              mode "2560x1440@143.972"
-          }
-        '';
+    host.umbriel.extraAutostart = [
+      "ckb-next --background"
+      "solaar --battery-icons symbolic --window hide"
+      "steam -silent"
+    ];
 
-      "niri/extra.kdl".text =
-        # KDL
+    hjem.users.siesta.xdg.config.files = {
+      "umbriel/display.toml".text =
+        # TOML
         ''
-          input {
-              keyboard {
-                  numlock
-              }
-          }
-          spawn-at-startup "ckb-next" "--background"
-          spawn-at-startup "solaar" "--battery-icons" "symbolic" "--window" "hide"
-          spawn-sh-at-startup "sleep 1 && steam -silent"
+          [output."HDMI-A-1"]
+          mode = "3840x2160@60"
+          scale = 2.0
+          position = [-1920, 0]
+
+          [output."DP-1"]
+          mode = "2560x1440@143.972"
         '';
     };
 

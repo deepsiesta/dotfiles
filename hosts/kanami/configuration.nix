@@ -14,7 +14,7 @@
       "multimedia"
       "oss-dev"
       "antigravity"
-      "niri"
+      "umbriel"
       "noctalia"
       "gaming"
       "nvidia"
@@ -71,18 +71,9 @@
     host.nvidia.legacy = true;
     nixpkgs.config.nvidia.acceptLicense = true;
 
-    hjem.users.siesta.xdg.config.files = {
-      "niri/extra.kdl".text =
-        # KDL
-        ''
-          input {
-              keyboard {
-                  numlock
-              }
-          }
-          spawn-at-startup "ckb-next" "--background"
-        '';
-    };
+    host.umbriel.extraAutostart = [
+      "ckb-next --background"
+    ];
 
     system.stateVersion = "24.05"; # Do not change this
   };
