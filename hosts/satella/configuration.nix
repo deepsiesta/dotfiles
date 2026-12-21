@@ -13,7 +13,7 @@
       "multimedia"
       "oss-dev"
       "antigravity"
-      "niri"
+      "umbriel"
       "noctalia"
       "gaming"
       "slack"
@@ -80,6 +80,16 @@
 
     # Flatpak
     services.flatpak.enable = true;
+
+    hjem.users.siesta.xdg.config.files = {
+      "umbriel/display.toml".text =
+        # TOML
+        ''
+          [output."eDP-1"]
+          mode = "2880x1920@120"
+          scale = 2.0
+        '';
+    };
 
     system.stateVersion = "26.05"; # Do not change this
   };
