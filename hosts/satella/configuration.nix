@@ -32,7 +32,7 @@
     ];
 
     # Kernel
-    # boot.kernelPackages = pkgs.linuxKernel.packages.linux_zen;
+    boot.kernelPackages = pkgs.linuxPackages_latest;
     hardware.cpu.amd.updateMicrocode = true;
 
     # Enable firmware updates

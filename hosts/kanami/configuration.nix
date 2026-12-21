@@ -31,8 +31,7 @@
     ];
 
     # Kernel
-    # TODO move to LTS for the next release
-    boot.kernelPackages = pkgs.linuxKernel.packages.linux_zen;
+    boot.kernelPackages = pkgs.linuxPackages_latest;
     hardware.cpu.intel.updateMicrocode = true;
 
     # Bootloader.

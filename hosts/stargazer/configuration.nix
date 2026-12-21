@@ -1,5 +1,9 @@
 {
-  flake.modules.nixos.stargazer = {inputs, ...}: let
+  flake.modules.nixos.stargazer = {
+    pkgs,
+    inputs,
+    ...
+  }: let
     modules = [
       "common"
       "audio"
@@ -30,7 +34,7 @@
     ];
 
     # Kernel
-    # boot.kernelPackages = pkgs.linuxKernel.packages.linux_zen;
+    boot.kernelPackages = pkgs.linuxPackages_latest;
     hardware.cpu.intel.updateMicrocode = true;
 
     # Enable firmware updates
