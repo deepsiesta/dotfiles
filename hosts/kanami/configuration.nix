@@ -11,7 +11,6 @@
       "fonts"
       "gui-utils"
       "gui-base"
-      "thunar"
       "multimedia"
       "oss-dev"
       "antigravity"

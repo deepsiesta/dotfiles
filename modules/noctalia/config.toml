@@ -51,7 +51,7 @@ pure_black_dark = true
 source = "community"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "qt" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "luciole", "qt" ]
     community_ids = [ "opencode" ]
     enable_builtin_templates = true
     enable_community_templates = true

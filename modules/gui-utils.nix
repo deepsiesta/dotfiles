@@ -2,6 +2,9 @@
   flake.modules.nixos.gui-utils = {pkgs, ...}: {
     programs.firefox.enable = true;
 
+    services.gvfs.enable = true;
+    xdg.portal.extraPortals = [pkgs.luciole];
+
     environment.systemPackages = with pkgs; [
       bitwarden-desktop
       thud
@@ -14,6 +17,8 @@
       kdePackages.okular
       obsidian
       ghostty
+      luciole
+      bubblewrap # Required for Luciole thumbnails
     ];
   };
 
@@ -22,11 +27,6 @@
       [Thumbnailer Entry]
       Exec=sh -c "${pkgs.imagemagick}/bin/convert -thumbnail x%s %i png:%o"
       MimeType=image/x-dds;
-    '';
-
-    xdg.config.files."xfce4/helpers.rc".text = ''
-      TerminalEmulator=ghostty
-      TerminalEmulatorDismissed=true
     '';
 
     xdg.config.files."ghostty/config".text = ''
