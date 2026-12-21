@@ -58,7 +58,6 @@ in {
   flake.modules.hjem.gui-base = {
     config,
     lib,
-    pkgs,
     ...
   }: let
     gtkCss = ''
@@ -85,17 +84,6 @@ in {
         };
       };
   in {
-    systemd.services.xembed-sni-proxy = {
-      description = "XEmbed SNI Proxy";
-      after = ["graphical-session.target"];
-      partOf = ["graphical-session.target"];
-      wantedBy = ["graphical-session.target"];
-      serviceConfig = {
-        ExecStart = "${pkgs.kdePackages.plasma-workspace}/bin/xembedsniproxy";
-        Restart = "on-abort";
-      };
-    };
-
     files.".icons/default/index.theme".text = ''
       [Icon Theme]
       Name=Default
