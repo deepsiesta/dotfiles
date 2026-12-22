@@ -43,6 +43,11 @@ settings_show_advanced = false
     open_near_click_control_center = true
     transparency_mode = "soft"
 
+    [shell.screenshot]
+    append_mode_suffix = false
+    directory = "~/Pictures/Screenshots"
+    filename_pattern = "%Y-%m-%d-%H%M%S_screenshot"
+
 [theme]
 builtin = "Tokyo-Night"
 community_palette = "Seoul256 Hard"
