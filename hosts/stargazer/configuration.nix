@@ -79,6 +79,9 @@
       "umbriel/display.toml".text =
         # TOML
         ''
+          [general]
+          xwayland_primary_output = "DP-1"
+
           [output."HDMI-A-1"]
           mode = "3840x2160@60"
           scale = 2.0
@@ -86,6 +89,7 @@
 
           [output."DP-1"]
           mode = "2560x1440@143.972"
+          focus_at_startup = true
         '';
     };
 
